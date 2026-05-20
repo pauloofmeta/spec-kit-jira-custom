@@ -1,0 +1,33 @@
+schema_version: "1.0"
+
+preset:
+  id: "preset-porto"
+  name: "Porto Workflow"
+  version: "1.0.0"
+  description: "Spec Kit workflow overrides tailored for Porto projects: clean implement flow, Jira sync via hooks only."
+  author: "Paulo Henrique"
+  repository: "https://github.com/paulohenriquesousadasilva/spec-kit-preset-porto"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.1.0"
+
+provides:
+  templates:
+    - type: "command"
+      name: "speckit.implement"
+      file: "commands/speckit.implement.md"
+      description: "Porto implement — executes tasks cleanly, delegates Jira sync to after_implement hook"
+      replaces: "speckit.implement"
+
+    - type: "command"
+      name: "speckit.taskstoissues"
+      file: "commands/speckit.taskstoissues.md"
+      description: "Porto taskstoissues — creates Epic → Stories with INVEST ACs → Sub-tasks using porto-jira extension config and workflow transitions"
+      replaces: "speckit.taskstoissues"
+
+tags:
+  - "porto"
+  - "workflow"
+  - "jira"
+  - "hooks"

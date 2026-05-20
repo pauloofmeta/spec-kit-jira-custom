@@ -1,0 +1,53 @@
+schema_version: "1.0"
+
+extension:
+  id: "porto-jira"
+  name: "Porto Jira Integration"
+  version: "1.0.0"
+  description: "Integração Jira customizada para porto: stories ricas, workflow próprio e sync granular"
+  author: "Paulo Henrique"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.1.0"
+
+provides:
+  commands:
+    - name: "speckit.porto-jira.specstoissues"
+      file: "commands/specstoissues.md"
+      description: "Cria hierarquia Jira com ACs do spec.md e transiciona stories para Ready To Dev"
+      aliases: ["speckit.specstoissues"]
+
+    - name: "speckit.porto-jira.sync-status"
+      file: "commands/sync-status.md"
+      description: "Sincroniza status de todas as tasks para o workflow do Jira"
+      aliases: ["speckit.jira.sync-status"]
+
+    - name: "speckit.porto-jira.sync-task"
+      file: "commands/sync-task.md"
+      description: "Sincroniza uma task específica por ID durante o implement"
+
+  config:
+    - name: "porto-jira-config.yml"
+      template: "porto-jira-config.template.yml"
+      description: "Configuração da integração Jira com workflow customizado"
+      required: true
+
+hooks:
+  after_tasks:
+    command: "speckit.porto-jira.specstoissues"
+    optional: true
+    prompt: "Criar issues no Jira com detalhes completos e transicionar stories para Ready To Dev?"
+    description: "Cria hierarquia Jira após geração de tasks"
+
+  after_implement:
+    command: "speckit.porto-jira.sync-status"
+    optional: true
+    prompt: "Sincronizar status das tasks implementadas para o Jira?"
+    description: "Sync de status após sessão de implement"
+
+tags:
+  - "jira"
+  - "atlassian"
+  - "issue-tracking"
+  - "porto"
